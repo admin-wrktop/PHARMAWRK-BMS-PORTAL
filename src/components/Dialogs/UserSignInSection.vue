@@ -150,7 +150,13 @@ export default {
         const r = await resendInvite(this.organizationId, this.userId);
         const to = r.sent_to_masked || (this.info && this.info.email_masked);
         this.sentText = `New invite sent${to ? ` to ${to}` : ""} ${this.when(r.sent_on || Date.now())}. Only the password in this newest e-mail works.`;
-        this.info = { ...this.info, ...r, can_resend: r.can_resend !== undefined ? r.can_resend : true, last_modified_on: r.sent_on || Date.now() };
+        this.info = {
+          ...this.info,
+          ...r,
+          can_resend: r.can_resend !== undefined ? r.can_resend : true,
+          last_modified_on: r.sent_on || Date.now(),
+          invite_expires_on: r.valid_until || r.invite_expires_on || this.info.invite_expires_on,
+        };
         this.confirmOpen = false;
       } catch (e) {
         this.sendError = e.message;

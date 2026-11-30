@@ -13,7 +13,7 @@ const on = () => {
 const sent = {};
 export function resendInviteMock(p) {
   if (!on()) return undefined;
-  const id = String(p.user_id || "");
+  const id = String(p.target_user_id || "");
   const wait = (v) => new Promise((r) => setTimeout(() => r(v), 400));
   if (id.endsWith("-gone")) return wait({ status: "ERROR", message: "This user has no sign-in account." });
   const pending = id.endsWith("-new");
@@ -29,7 +29,7 @@ export function resendInviteMock(p) {
   if (p.action === "RESEND") {
     if (!pending) return wait({ status: "ERROR", message: "This user has already set a password; ask them to use Forgot password." });
     sent[id] = Date.now();
-    return wait({ ...base, last_modified_on: sent[id], invite_expires_on: sent[id] + 7 * DAY, sent_to_masked: base.email_masked, sent_on: sent[id] });
+    return wait({ ...base, last_modified_on: sent[id], valid_until: sent[id] + 7 * DAY, sent_to_masked: base.email_masked, sent_on: sent[id] });
   }
   return wait(base);
 }

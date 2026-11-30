@@ -47,8 +47,8 @@ async function call(input) {
 
 /** { cognito_status, can_resend, email_masked, user_created_on, last_modified_on } */
 export const getSignInStatus = (organization_id, user_id) =>
-  call({ organization_id, user_id, action: "STATUS" });
+  call({ organization_id, target_user_id: user_id, action: "STATUS" });
 
 /** { sent_to_masked, sent_on, cognito_status } */
 export const resendInvite = (organization_id, user_id) =>
-  call({ organization_id, user_id, action: "RESEND" });
+  call({ organization_id, target_user_id: user_id, action: "RESEND" });
