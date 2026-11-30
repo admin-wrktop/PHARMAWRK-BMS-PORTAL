@@ -24,11 +24,12 @@ export function resendInviteMock(p) {
     email_masked: "as***@example.com",
     user_created_on: Date.now() - 3 * DAY,
     last_modified_on: sent[id] || Date.now() - 3 * DAY,
+    invite_expires_on: pending ? (sent[id] || Date.now() - 3 * DAY) + 7 * DAY - (sent[id] ? 0 : 5 * DAY) : undefined,
   };
   if (p.action === "RESEND") {
     if (!pending) return wait({ status: "ERROR", message: "This user has already set a password; ask them to use Forgot password." });
     sent[id] = Date.now();
-    return wait({ ...base, last_modified_on: sent[id], sent_to_masked: base.email_masked, sent_on: sent[id] });
+    return wait({ ...base, last_modified_on: sent[id], invite_expires_on: sent[id] + 7 * DAY, sent_to_masked: base.email_masked, sent_on: sent[id] });
   }
   return wait(base);
 }
