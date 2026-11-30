@@ -75,15 +75,25 @@
             </v-col>
           </v-row>
         </v-card-title>
+        <UserSignInSection
+          v-if="userDialog"
+          :organization-id="organizationId || userObj.organization_id || ''"
+          :user-id="userObj.user_id || ''"
+          :user-name="userObj.user_name || ''"
+        />
       </v-card>
     </v-dialog>
   </v-row>
 </template>
 <script>
+import UserSignInSection from "@/components/Dialogs/UserSignInSection.vue";
+
 export default {
+  components: { UserSignInSection },
   props: {
     userDialog: Boolean,
     userObj: Object,
+    organizationId: { type: String, default: "" },
   },
   data() {
     return {

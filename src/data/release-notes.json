@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-11-30.1",
+    "date": "2026-11-30",
+    "title": "Organisation users: resend invite",
+    "notes": [
+      "Organisation > Users: click a user to see whether they have finished their first sign-in.",
+      "If they have not, BMS admins can click Resend invite to e-mail a new temporary password. The temporary password sent before stops working, so tell the user to use only the newest e-mail. Each resend is recorded in the audit log and the BMS admins are e-mailed."
+    ]
+  },
+  {
     "id": "2026-11-30",
     "date": "2026-11-30",
     "title": "Support Cases: export to Excel",

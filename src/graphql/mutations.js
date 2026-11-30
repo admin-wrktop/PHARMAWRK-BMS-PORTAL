@@ -123,3 +123,10 @@ export const RemoveUserOtp = /* GraphQL */ `
     RemoveUserOtp(input: $input)
   }
 `;
+// Org user sign-in status and "Resend invite" (BMS_ADMIN only; RESEND is audit-logged by the backend).
+// input { organization_id, user_id, action: "STATUS" | "RESEND" }
+export const ResendOrgUserInvite = /* GraphQL */ `
+  mutation ResendOrgUserInvite($input: ResendOrgUserInviteInput!) {
+    ResendOrgUserInvite(input: $input)
+  }
+`;

@@ -754,6 +754,7 @@
           <orgUserDialog
             :userDialog="userDialog"
             :userObj="userObj"
+            :organization-id="StoreObj && StoreObj.organization_id"
             @clicked="CreateEditSpecEmit"
           />
         </v-card>
