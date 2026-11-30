@@ -1,6 +1,19 @@
 <template>
   <div class="sc-page">
     <SupportSettingsDialog v-model="settingsOpen" />
+    <ExportCasesDialog
+      v-model="exportOpen"
+      :org-items="orgItems"
+      :status-items="statusItems"
+      :severity-items="severityItems"
+      :type-items="typeItems"
+      :initial="{
+        organizationId: orgFilter,
+        statusFilter: statusFilter === 'OPEN_ONLY' ? 'ALL' : statusFilter,
+        severity: severityFilter,
+        caseType: typeFilter,
+      }"
+    />
 
     <!-- Per-status counts (click to filter) -->
     <div class="sc-counts">
@@ -65,6 +78,13 @@
             prepend-icon="mdi-email-cog-outline"
             @click="settingsOpen = true"
             >Notifications</v-btn
+          >
+          <v-btn
+            variant="text"
+            size="small"
+            prepend-icon="mdi-microsoft-excel"
+            @click="exportOpen = true"
+            >Export</v-btn
           >
           <v-btn
             variant="tonal"
@@ -172,6 +192,7 @@ import { ListOrganizations, ListBMSUsers } from "@/graphql/queries.js";
 import StatusChip from "@/components/ui/StatusChip.vue";
 import SupportCaseDetail from "@/components/SupportCases/SupportCaseDetail.vue";
 import SupportSettingsDialog from "@/components/SupportCases/SupportSettingsDialog.vue";
+import ExportCasesDialog from "@/components/SupportCases/ExportCasesDialog.vue";
 import { supportCall } from "@/mixins/SupportCases/SupportCasesApi.js";
 import {
   SUPPORT_STATUS,
@@ -188,7 +209,7 @@ const PAGE_SIZE = 100;
 
 export default {
   name: "SupportCases",
-  components: { StatusChip, SupportCaseDetail, SupportSettingsDialog },
+  components: { StatusChip, SupportCaseDetail, SupportSettingsDialog, ExportCasesDialog },
   data: () => ({
     cases: [],
     counts: {},
@@ -205,6 +226,7 @@ export default {
     staff: [],
     selectedId: null,
     settingsOpen: false,
+    exportOpen: false,
     now: Date.now(),
     listSeq: 0,
     timer: null,

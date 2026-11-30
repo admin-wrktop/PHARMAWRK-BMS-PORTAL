@@ -1,5 +1,14 @@
 [
   {
+    "id": "2026-11-30",
+    "date": "2026-11-30",
+    "title": "Support Cases: export to Excel",
+    "notes": [
+      "Support Cases: the new Export button downloads an Excel file of the cases raised between two dates, for one organisation or all of them, to share with the client. You can also filter by status, severity and type.",
+      "The file has the case details only (case number, dates, subject, status, who raised it), never the messages or internal notes."
+    ]
+  },
+  {
     "id": "2026-11-28",
     "date": "2026-11-28",
     "title": "Set Users OTP: show a mobile number",
